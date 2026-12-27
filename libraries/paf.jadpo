@@ -42,7 +42,7 @@ public library paf {
         var town: Part = Part(text.upper(rules.extract(record.post_town)))
         var locality: PostalAddress.locality = attempt results.town_line(town)
         var address_lines: List<Text> = list.map(results.present([Part(laid_out.line_1), Part(laid_out.line_2), Part(laid_out.line_3)]), line -> line + "")
-        var postal: PostalAddress = attempt PostalAddress {
+        var as_postal: PostalAddress = attempt PostalAddress {
             lines: address_lines
             locality: locality
             region: none
@@ -52,7 +52,7 @@ public library paf {
             postal_code_of_country: PostcodeOutsideGb
         }
         return UkAddress {
-            postal_address: postal
+            postal_address: as_postal
             line_1: results.given(laid_out.line_1)
             line_2: results.given(laid_out.line_2)
             line_3: results.given(laid_out.line_3)
